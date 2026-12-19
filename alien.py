@@ -42,31 +42,30 @@ class Alien(Sprite):
       self.x = float(self.rect.x)
 
    def update(self):
-     """Update the spider's position based on fleet speed and direction."""
-   temp_speed = self.settings.fleet_speed
+      """Update the spider's position based on fleet speed and direction."""
+      temp_speed = self.settings.fleet_speed
 
-   self.x += temp_speed * self.fleet.fleet_direction
-   self.rect.x = self.x
-   self.rect.y = self.y
+      self.x += temp_speed * self.fleet.fleet_direction
+      self.rect.x = self.x
+      self.rect.y = self.y
 
    def check_edges(self):
-        """Check whether the spider has reached a horizontal screen edge.
-
-    Returns:
-        bool: True if a screen edge is reached, otherwise False.
-    """
-      return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
+       """Check whether the spider has reached a horizontal screen edge.
+       Returns:
+       bool: True if a screen edge is reached, otherwise False.
+       """
+       return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
      
    def flip_image(self):
-    """Change the spider's appearance based on its movement direction."""
+       """Change the spider's appearance based on its movement direction."""
 
-   if self.fleet.fleet_direction == -1:
-         self.image = pygame.transform.flip(
-             self.original_image, True, False
+       if self.fleet.fleet_direction == -1:
+           self.image = pygame.transform.flip(
+               self.original_image, True, False
         )
-   else:
-        self.image = self.original_image
+       else:
+           self.image = self.original_image
 
    def draw_alien(self):
-     """Display the enemy spider on the game screen."""
-   self.screen.blit(self.image, self.rect)
+       """Display the enemy spider on the game screen."""
+       self.screen.blit(self.image, self.rect)
