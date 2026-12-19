@@ -1,7 +1,14 @@
+"""
+Program Name: Spider VS Magic - Track Two
+Author: Amelia Addis
+Purpose: This file is where the main game is combined together 
+Date Updated: December 19, 2026
+"""
+
 import sys
 import pygame
 from settings import Settings
-from game_stats import GameStats
+# from game_stats import GameStats
 from ship import Ship
 from arsenal import Arsenal
 # from alien import Alien
@@ -11,8 +18,9 @@ from arsenal import Arsenal
 # from hud import HUD
 
 class AlienInvasion:
-  
+  """Manage the game's main window, assets, and gameplay."""
   def __init__(self):
+    """Initializes the game and loads its assets."""
       pygame.init()
       self.settings = Settings()
       self.settings.initialize_dynamic_settings()
@@ -50,6 +58,7 @@ class AlienInvasion:
     #   self.game_active = False
 
   def run_game(self):
+    """Run the main game loop and update the game screen."""
       while self.running:
           self._check_events()
         #   if self.game_active:
@@ -112,6 +121,7 @@ class AlienInvasion:
 #       pygame.mouse.set_visible(False)
 
   def _update_screen(self):
+    """Draws the background, ship, and projectiles"""
       self.screen.blit(self.bg, (0,0))
       self.ship.draw()
     #   self.alien_fleet.draw()
@@ -124,6 +134,7 @@ class AlienInvasion:
       pygame.display.flip()
 
   def _check_events(self):
+    	"""Handles keyboard and window events."""
       for event in pygame.event.get():
         if event.type == pygame.QUIT:
             self.running = False
@@ -144,6 +155,7 @@ class AlienInvasion:
 #           self.restart_game()
 
   def _check_keyup_events(self,event):
+    """Stops ship movement when keys are released."""
        if event.key == pygame.K_RIGHT:
                self.ship.moving_right = False
        elif event.key == pygame.K_LEFT:
@@ -151,6 +163,7 @@ class AlienInvasion:
 
 
   def _check_keydown_events(self,event):
+    """Handles ship movement, firing, and quitting."""
      if event.key == pygame.K_RIGHT:
         self.ship.moving_right = True
      elif event.key == pygame.K_LEFT:
