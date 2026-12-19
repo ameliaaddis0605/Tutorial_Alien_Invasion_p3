@@ -1,13 +1,22 @@
+"""
+Program Name: Spider Vs Magic Track Two
+Author: Amelia Addis
+Purpose: This file manages the main programs settings and custom asset paths
+Starter Code Links:
+Date Updated: December 19, 2026
+"""
 from pathlib import Path
 class Settings:
+    """Manage the game's display, assets, and player settings."""
   def __init__(self):
+    """Initialize the game's display dimensions and custom assets."""
     self.name: str = 'Spider Vs Magic Track Two'
     self.screen_w = 1200
     self.screen_h = 800
     self.FPS = 60 
     self.bg_file = Path.cwd() / 'Assets' / 'images' / 'spiderbackground.jpg'
-    self.difficulty_scale = 1.1
-    self.scores_file = Path.cwd() / 'Assets' / 'file' / 'scores.json'
+    # self.difficulty_scale = 1.1
+    # self.scores_file = Path.cwd() / 'Assets' / 'file' / 'scores.json'
 
     self.ship_file = Path.cwd() / 'Assets' / 'images' / 'magic-wand.png'
     self.ship_w = 40
@@ -25,19 +34,20 @@ class Settings:
     
 
 
-    self.button_w = 200
-    self.button_h = 50
-    self.button_color = (0, 135, 50)
+    # self.button_w = 200
+    # self.button_h = 50
+    # self.button_color = (0, 135, 50)
 
-    self.text_color = (255, 255,255)
-    self.button_font_size = 48
-    self.HUD_font_size = 20
+    # self.text_color = (255, 255,255)
+    # self.button_font_size = 48
+    # self.HUD_font_size = 20
     # self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
 
 
   def initialize_dynamic_settings(self):
+    """Initialize the ship movement and laser settings."""
       self.ship_speed = 5
-      self.starting_ship_amount = 3
+      # self.starting_ship_amount = 3
 
       self.bullet_w = 25
       self.bullet_h = 80
@@ -48,7 +58,7 @@ class Settings:
       # self.fleet_drop_speed = 40 
       # self.alien_points = 50
 
-  def increase_difficulty(self):
-     self.ship_speed *= self.difficulty_scale 
-     self.bullet_speed *= self.difficulty_scale
+  # def increase_difficulty(self):
+  #    self.ship_speed *= self.difficulty_scale 
+  #    self.bullet_speed *= self.difficulty_scale
      # self.fleet_speed *= self.diffculty_scale
