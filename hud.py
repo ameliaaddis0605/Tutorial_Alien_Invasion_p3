@@ -1,4 +1,11 @@
-import pygame.font
+"""
+Program Name: Spider Vs Magic Track Two
+Author: Amelia Addis
+Purpose: This file displays the player's scores, remaining lives,
+level, and customized thematic HUD.
+Date Updated: December 19, 2026
+"""
+import pygame
 # from alien_invasion import AlienInvasion
 # from typing import TYPE_CHECKING
 
@@ -6,6 +13,7 @@ import pygame.font
 
 
 class HUD:
+    """Manage and display the game's themed heads-up display."""
 
    def __init__(self,game):
        """Initialize the HUD, font, and game statistics."""
