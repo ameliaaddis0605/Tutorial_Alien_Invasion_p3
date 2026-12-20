@@ -115,6 +115,14 @@ class AlienInvasion:
           self.settings.increase_difficulty()
           self.game_stats.update_level()
           self.HUD.update_level()
+          
+  def _reset_level(self):
+      """Clear projectiles, recreate the fleet, and center the player."""
+
+      self.ship.arsenal.arsenal.empty()
+      self.alien_fleet.fleet.empty()
+      self.alien_fleet.create_fleet()
+      self.ship._center_ship()
 
   def restart_game(self):
       """Reset game statistics and begin a new game."""
@@ -135,7 +143,7 @@ class AlienInvasion:
 
       pygame.mouse.set_visible(False)
       self._play_background_music()
-   def _draw_menu(self):
+  def _draw_menu(self):
        """Display the themed starting or game-over menu."""
 
        panel = pygame.Rect(0, 0, 600, 350)
@@ -151,46 +159,46 @@ class AlienInvasion:
            panel, width=3, border_radius=15
       )
 
-      if self.game_over:
+       if self.game_over:
           title = "Game Over"
           message = f"Final Score: {self.game_stats.score:,}"
           instructions = "Click to play again"
 
-      else:
+       else:
           title = "Spider VS Magic"
           message = "Arrow keys to move"
           instructions = "Space to cast magic"
 
-      title_image = self.title_font.render(
+       title_image = self.title_font.render(
           title, True, self.settings.text_color
       )
 
-      title_rect = title_image.get_rect()
-      title_rect.center = (panel.centerx, panel.top + 60)
+       title_rect = title_image.get_rect()
+       title_rect.center = (panel.centerx, panel.top + 60)
 
-      self.screen.blit(title_image, title_rect)
+       self.screen.blit(title_image, title_rect)
 
-      message_image = self.menu_font.render(
+       message_image = self.menu_font.render(
           message, True, self.settings.text_color
       )
 
-      message_rect = message_image.get_rect()
-      message_rect.center = (panel.centerx, panel.bottom - 80)
+       message_rect = message_image.get_rect()
+       message_rect.center = (panel.centerx, panel.bottom - 80)
 
-      self.screen.blit(message_image, message_rect)
+       self.screen.blit(message_image, message_rect)
 
-      instructions_image = self.menu_font.render(
+       instructions_image = self.menu_font.render(
           instructions, True, self.settings.text_color
       )
 
-      instructions_rect = instructions_image.get_rect()
-      instructions_rect.center = (
+       instructions_rect = instructions_image.get_rect()
+       instructions_rect.center = (
           panel.centerx, panel.bottom - 40
       )
 
-      self.screen.blit(instructions_image, instructions_rect)
+       self.screen.blit(instructions_image, instructions_rect)
 
-      self.play_button.draw()
+       self.play_button.draw()
   def _update_screen(self):
       """Display gameplay elements, HUD, and themed menus."""
 
@@ -206,7 +214,7 @@ class AlienInvasion:
 
       pygame.display.flip()
 
-   def _check_events(self):
+  def _check_events(self):
       """Handle keyboard, mouse, and window events."""
 
       for event in pygame.event.get():
@@ -273,7 +281,7 @@ class AlienInvasion:
              self.laser_sound.fadeout(250)
 
    
-   def _check_game_status(self):
+  def _check_game_status(self):
       """Subtract a life and determine whether gameplay should continue."""
 
       self.game_stats.ships_left -= 1
