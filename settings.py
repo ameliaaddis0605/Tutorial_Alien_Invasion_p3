@@ -66,7 +66,8 @@ class Settings:
       self.fleet_drop_speed = 40 
       self.alien_points = 50
 
-  # def increase_difficulty(self):
-  #    self.ship_speed *= self.difficulty_scale 
-  #    self.bullet_speed *= self.difficulty_scale
-     # self.fleet_speed *= self.diffculty_scale
+  def increase_difficulty(self):
+      """Increase movement speeds as the player progresses."""
+     self.ship_speed *= self.difficulty_scale 
+     self.bullet_speed *= self.difficulty_scale
+     self.fleet_speed *= self.diffculty_scale
