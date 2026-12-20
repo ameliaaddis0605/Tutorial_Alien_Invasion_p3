@@ -40,9 +40,9 @@ class Settings:
     # self.button_h = 50
     # self.button_color = (0, 135, 50)
 
-    # self.text_color = (255, 255,255)
+    self.text_color = (234, 211, 160)
     # self.button_font_size = 48
-    # self.HUD_font_size = 20
+    self.HUD_font_size = 24
     # self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
 
 
