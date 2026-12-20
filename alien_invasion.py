@@ -55,6 +55,8 @@ class AlienInvasion:
       self.play_button = Button(self, 'Cast Magic')
       self.game_active = False
       self.game_over = False
+      self.title_font = pygame.font.SysFont("Georgia", 48)
+      self.menu_font = pygame.font.SysFont("Georgia", 24)
 
       pygame.mouse.set_visible(True)
 
@@ -71,6 +73,21 @@ class AlienInvasion:
 
           self._update_screen()
           self.clock.tick(self.settings.FPS)
+  def _play_background_music(self):
+     """Play continuous background music during active gameplay."""
+
+     pygame.mixer.music.stop()
+     pygame.mixer.music.load(self.settings.background_music)
+     pygame.mixer.music.set_volume(0.4)
+     pygame.mixer.music.play(-1)
+
+  def _play_endgame_music(self):
+      """Play continuous endgame music after the player loses."""
+
+      pygame.mixer.music.stop()
+      pygame.mixer.music.load(self.settings.endgame_music)
+      pygame.mixer.music.set_volume(0.5)
+      pygame.mixer.music.play(-1)
 
   def _check_collisions(self):
       """Detect collisions between the player, spiders, and projectiles."""
@@ -78,62 +95,46 @@ class AlienInvasion:
       if self.ship.check_collisions(self.alien_fleet.fleet):
           self._check_game_status()
           return
-        # subtract one life if possible
 
-    # check collisions for aliens and bottom of screen
       if self.alien_fleet.check_fleet_bottom():
           self._check_game_status()
           return
-    # check collisions of projectiles and aliens
+
       collisions = self.alien_fleet.check_collisions(
           self.ship.arsenal.arsenal
-       )
-      
+      )
+
       if collisions:
           self.impact_sound.play()
           self.impact_sound.fadeout(500)
-        #   self.game_stats.update(collisions)
+          self.game_stats.update(collisions)
           self.HUD.update_scores()
-
 
       if self.alien_fleet.check_destroyed_status():
           self._reset_level()
-        #   self.settings.increase_difficulty()
-        #    # update game stats level
-        # self.game_stats.update_level()
-        #    # update HUD view
+          self.settings.increase_difficulty()
+          self.game_stats.update_level()
           self.HUD.update_level()
-        
-  def _check_game_status(self):
-      """Subtract a life and determine whether gameplay should continue."""
-      self.game_stats.ships_left -= 1
 
-      if self.game_stats.ships_left > 0:
-          
-          self._reset_level()
-          sleep(0.5)
+  def restart_game(self):
+      """Reset game statistics and begin a new game."""
 
-      else:
-          self.game_active = False
-          
-    
-  def _reset_level(self):
-      """Clear projectiles, recreate the fleet, and center the player."""
+      self.settings.initialize_dynamic_settings()
+      self.game_stats.reset_stats()
 
-      self.ship.arsenal.arsenal.empty()
-      self.alien_fleet.fleet.empty()
-      self.alien_fleet.create_fleet()  
-      self.ship._center_ship()
+      self.HUD.update_scores()
+      self.HUD.update_level()
 
+      self._reset_level()
 
-#   def restart_game(self):
-#       self.settings.initialize_dynamic_settings()
-#       self.game_stats.reset_stats()
-#     #   self.HUD.update_scores()
-#       self._reset_level()
-#       self.ship._center_ship()
-#       self.game_active = True
-#       pygame.mouse.set_visible(False)
+      self.ship.moving_right = False
+      self.ship.moving_left = False
+
+      self.game_active = True
+      self.game_over = False
+
+      pygame.mouse.set_visible(False)
+      self._play_background_music()
 
   def _update_screen(self):
       """Display the background, player, projectiles, and spider fleet."""
@@ -211,8 +212,24 @@ class AlienInvasion:
              self.laser_sound.fadeout(250)
 
     #    self.game_stats.save_scores()
-    
-     
+   def _check_game_status(self):
+      """Subtract a life and determine whether gameplay should continue."""
+
+      self.game_stats.ships_left -= 1
+
+      if self.game_stats.ships_left > 0:
+          self._reset_level()
+          sleep(0.5)
+
+      else:
+          self.game_active = False
+          self.game_over = True
+
+          self.game_stats.save_scores()
+          self.ship.arsenal.arsenal.empty()
+
+          pygame.mouse.set_visible(True)
+          self._play_endgame_music()
     
             
 if __name__ == '__main__':
