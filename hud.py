@@ -15,7 +15,7 @@ import pygame
 class HUD:
     """Manage and display the game's themed heads-up display."""
 
-   def __init__(self,game):
+    def __init__(self,game):
        """Initialize the HUD, font, and game statistics."""
        self.game = game
        self.settings = game.settings
@@ -29,11 +29,11 @@ class HUD:
        
        self.padding = 20
        self.update_scores()
-       self.setup_life_image()
+       self._setup_life_image()
        self.update_level()
 
 
-   def _setup_life_image(self):
+    def _setup_life_image(self):
         """Load and resize the magic wand image for remaining lives."""
     
         self.life_image = pygame.image.load(
@@ -46,74 +46,74 @@ class HUD:
 
         self.life_rect = self.life_image.get_rect()
        
-   def update_scores(self):
+    def update_scores(self):
        """Refresh the current, maximum, and high score displays."""
        
-      self._update_score()
-      self._update_max_score()
-      self._update_hi_score()
+       self._update_score()
+       self._update_max_score()
+       self._update_hi_score()
 
-   def _update_score(self):
+    def _update_score(self):
        """Render and position the player's current score."""
        
-        score_str = f'Score: {self.game_stats.score:,}'
+       score_str = f'Score: {self.game_stats.score:,}'
 
-        self.score_image = self.font.render(
+       self.score_image = self.font.render(
             score_str, True, self.settings.text_color
         )
 
-        self.score_rect = self.score_image.get_rect()
-        self.score_rect.right = self.boundaries.right - self.padding
-        self.score_rect.top = self.padding
+       self.score_rect = self.score_image.get_rect()
+       self.score_rect.right = self.boundaries.right - self.padding
+       self.score_rect.top = self.padding
     
 
 
-   def _update_max_score(self):
+    def _update_max_score(self):
       """Render and position the highest score of the current session."""
 
-        max_score_str = f'Best Score: {self.game_stats.max_score:,}'
+      max_score_str = f'Best Score: {self.game_stats.max_score:,}'
 
-        self.max_score_image = self.font.render(
+      self.max_score_image = self.font.render(
             max_score_str, True, self.settings.text_color
         )
 
-        self.max_score_rect = self.max_score_image.get_rect()
-        self.max_score_rect.right = self.boundaries.right - self.padding
-        self.max_score_rect.top = self.score_rect.bottom + 10
+      self.max_score_rect = self.max_score_image.get_rect()
+      self.max_score_rect.right = self.boundaries.right - self.padding
+      self.max_score_rect.top = self.score_rect.bottom + 10
 
     
-   def _update_hi_score(self):
+    def _update_hi_score(self):
       """Render the all-time high score at the top center."""
 
-        hi_score_str = f'High Score: {self.game_stats.hi_score:,}'
+      hi_score_str = f'High Score: {self.game_stats.hi_score:,}'
 
-        self.hi_score_image = self.font.render(
+      self.hi_score_image = self.font.render(
             hi_score_str, True, self.settings.text_color
         )
 
-        self.hi_score_rect = self.hi_score_image.get_rect()
-        self.hi_score_rect.midtop = (
+      self.hi_score_rect = self.hi_score_image.get_rect()
+      self.hi_score_rect.midtop = (
             self.boundaries.centerx, self.padding
         )
 
-   def update_level(self):
+    def update_level(self):
        """Render and position the player's current level."""
 
-        level_str = f'Level: {self.game_stats.level}'
+       level_str = f'Level: {self.game_stats.level}'
 
-        self.level_image = self.font.render(
+       self.level_image = self.font.render(
             level_str, True, self.settings.text_color
         )
 
-        self.level_rect = self.level_image.get_rect()
-        self.level_rect.left = self.padding
-        self.level_rect.top = (
+       self.level_rect = self.level_image.get_rect()
+       self.level_rect.left = self.padding
+       self.level_rect.top = (
             self.padding + self.life_rect.height + 10
         )
 
     
-   def _draw_lives(self):
-      """Display a magic wand icon for each remaining life."""
+    def _draw_lives(self):
+        """Display a magic wand icon for each remaining life."""
 
         current_x = self.padding
         current_y = self.padding
@@ -142,14 +142,14 @@ class HUD:
             2
         )
 
-   def draw(self):
+    def draw(self):
        """Display the HUD background and all player statistics."""
 
-        self._draw_background()
+       self._draw_background()
 
-        self.screen.blit(self.hi_score_image, self.hi_score_rect)
-        self.screen.blit(self.max_score_image, self.max_score_rect)
-        self.screen.blit(self.score_image, self.score_rect)
-        self.screen.blit(self.level_image, self.level_rect)
+       self.screen.blit(self.hi_score_image, self.hi_score_rect)
+       self.screen.blit(self.max_score_image, self.max_score_rect)
+       self.screen.blit(self.score_image, self.score_rect)
+       self.screen.blit(self.level_image, self.level_rect)
 
-        self._draw_lives()
+       self._draw_lives()
