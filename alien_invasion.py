@@ -50,11 +50,13 @@ class AlienInvasion:
 
 
       self.ship = Ship(self, Arsenal(self))
-      self.alien_fleet = AlienFleet (self)
-      self.alien_fleet.create_fleet()
+      self.alien_fleet = AlienFleet(self)
 
-      self.play_button= Button(self, 'Cast Magic')
-      self.game_active = True
+      self.play_button = Button(self, 'Cast Magic')
+      self.game_active = False
+      self.game_over = False
+
+      pygame.mouse.set_visible(True)
 
   def run_game(self):
       """Run the main game loop and update active game elements."""
