@@ -66,3 +66,15 @@ def reset_stats(self):
         self.ships_left = self.settings.starting_ship_amount
         self.score = 0
         self.level = 1
+   
+def update(self, collisions):
+     """Update the player's current, maximum, and high scores."""
+
+        self._update_score(collisions)
+        self._update_max_score()
+        self._update_hi_score()
+
+def _update_score(self, collisions):
+        """Award points for each destroyed spider."""
+        for alien in collisions:
+            self.score += self.settings.alien_points
