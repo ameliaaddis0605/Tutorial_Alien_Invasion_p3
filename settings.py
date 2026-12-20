@@ -16,8 +16,8 @@ class Settings:
       self.screen_h = 800
       self.FPS = 60 
       self.bg_file = Path.cwd() / 'Assets' / 'images' / 'spiderbackground.jpg'
-    # self.difficulty_scale = 1.1
-    # self.scores_file = Path.cwd() / 'Assets' / 'file' / 'scores.json'
+      self.difficulty_scale = 1.1
+      self.scores_file = Path.cwd() / 'Assets' / 'file' / 'scores.json'
 
       self.ship_file = Path.cwd() / 'Assets' / 'images' / 'magic-wand.png'
       self.ship_w = 40
@@ -38,6 +38,8 @@ class Settings:
 
     self.button_w = 280
     self.button_h = 70
+    self.button_font_size = 32
+    
     self.button_color = (83, 51, 110)
 
     self.text_color = (234, 211, 160)
@@ -46,6 +48,8 @@ class Settings:
     self.HUD_font_size = 24
     self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Georgia' / 'georgia.ttf'
     self.button_sound = Path.cwd() / 'Assets' / 'sound' / 'buttonsound.mp3'
+    self.background_music = Path.cwd() / 'Assets' / 'sound' / 'magicalbgm.mp3'
+    self.endgame_music = Path.cwd() / 'Assets' / 'sound' / 'sadbgm.mp3'
 
 
     def initialize_dynamic_settings(self):
@@ -60,7 +64,7 @@ class Settings:
 
       self.fleet_speed = 2
       self.fleet_drop_speed = 40 
-      # self.alien_points = 50
+      self.alien_points = 50
 
   # def increase_difficulty(self):
   #    self.ship_speed *= self.difficulty_scale 
