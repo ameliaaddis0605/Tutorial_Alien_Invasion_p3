@@ -36,14 +36,16 @@ class Settings:
     
 
 
-    # self.button_w = 200
-    # self.button_h = 50
-    # self.button_color = (0, 135, 50)
+    self.button_w = 280
+    self.button_h = 70
+    self.button_color = (83, 51, 110)
 
     self.text_color = (234, 211, 160)
-    # self.button_font_size = 48
+    self.button_hover_color = (120, 78, 155)
+    self.button_border_color = (185, 154, 100)
     self.HUD_font_size = 24
-    # self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' / 'Silkscreen-Bold.ttf'
+    self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Georgia' / 'georgia.ttf'
+    self.button_sound = Path.cwd() / 'Assets' / 'sound' / 'buttonsound.mp3'
 
 
     def initialize_dynamic_settings(self):
