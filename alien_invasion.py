@@ -12,7 +12,7 @@ from ship import Ship
 from arsenal import Arsenal
 from alien_fleet import AlienFleet
 from time import sleep
-# from button import Button 
+from button import Button 
 from hud import HUD
 
 class AlienInvasion:
@@ -53,7 +53,7 @@ class AlienInvasion:
       self.alien_fleet = AlienFleet (self)
       self.alien_fleet.create_fleet()
 
-    #   self.play_button= Button(self, 'Play')
+      self.play_button= Button(self, 'Cast Magic')
       self.game_active = True
 
   def run_game(self):
@@ -164,10 +164,14 @@ class AlienInvasion:
         # elif event.type == pygame.MOUSEBUTTONDOWN:
         #     self._check_button_clicked()
 
-#   def _check_button_clicked(self):
-#       mouse_pos = pygame.mouse.get_pos()
-#       if self.play_button.check_clicked(mouse_pos):
-#           self.restart_game()
+  def _check_button_clicked(self):
+        """Start or restart the game when the play button is clicked."""
+
+        mouse_pos = pygame.mouse.get_pos()
+
+        if not self.game_active:
+            if self.play_button.check_clicked(mouse_pos):
+                self.restart_game()
 
   def _check_keyup_events(self,event):
        """Stop player movement when movement keys are released.
