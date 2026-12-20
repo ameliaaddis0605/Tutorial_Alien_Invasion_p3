@@ -78,3 +78,21 @@ def _update_score(self, collisions):
         """Award points for each destroyed spider."""
         for alien in collisions:
             self.score += self.settings.alien_points
+           
+def _update_max_score(self):
+        """Update the highest score achieved during the current session."""
+
+        if self.score > self.max_score:
+            self.max_score = self.score
+
+def _update_hi_score(self):
+        """Update and save the all-time high score."""
+
+        if self.score > self.hi_score:
+            self.hi_score = self.score
+            self.save_scores()
+           
+def update_level(self):
+   """Increase the player's level after destroying the fleet."""
+
+    self.level += 1
