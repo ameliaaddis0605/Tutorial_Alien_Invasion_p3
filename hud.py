@@ -89,20 +89,33 @@ class HUD:
         )
 
    def update_level(self):
-       level_str = f'Levbel: {self.game_stats.level: ,.0f}'
-       self.level_image = self.font.render(level_str, True,
-            self.settings.text_color, None)
-       self.level_rect = self.level_image.get_rect()
-       self.level_rect.left = self.padding 
-       self.level_rect.top = self.life_rect.bottom + self.padding
+       """Render and position the player's current level."""
+
+        level_str = f'Level: {self.game_stats.level}'
+
+        self.level_image = self.font.render(
+            level_str, True, self.settings.text_color
+        )
+
+        self.level_rect = self.level_image.get_rect()
+        self.level_rect.left = self.padding
+        self.level_rect.top = (
+            self.padding + self.life_rect.height + 10
+        )
 
     
    def _draw_lives(self):
-      current_x = self.padding
-      current_y = self.padding
-      for _ in range(self.game_stats.ships_left):
-         self.screen.blit(self.life_image, (current_x, current_y))
-         current_x += self.life_rect.width + self.padding
+      """Display a magic wand icon for each remaining life."""
+
+        current_x = self.padding
+        current_y = self.padding
+
+        for _ in range(self.game_stats.ships_left):
+            self.screen.blit(
+                self.life_image, (current_x, current_y)
+            )
+
+            current_x += self.life_rect.width + 10
 
 
    def draw(self):
