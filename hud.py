@@ -117,10 +117,31 @@ class HUD:
 
             current_x += self.life_rect.width + 10
 
+    def _draw_background(self):
+        """Draw a themed background panel behind the HUD."""
+
+        pygame.draw.rect(
+            self.screen,
+            (43, 27, 61),
+            (0, 0, self.settings.screen_w, 100)
+        )
+
+        pygame.draw.line(
+            self.screen,
+            (185, 154, 100),
+            (0, 100),
+            (self.settings.screen_w, 100),
+            2
+        )
 
    def draw(self):
-      self.screen.blit(self.hi_score_image,self.hi_score_rect)
-      self.screen.blit(self.max_score_image,self.max_score_rect)
-      self.screen.blit(self.score_image,self.score_rect)
-      self.screen.blit(self.level_image,self.level_rect)
-      self._draw_lives()
+       """Display the HUD background and all player statistics."""
+
+        self._draw_background()
+
+        self.screen.blit(self.hi_score_image, self.hi_score_rect)
+        self.screen.blit(self.max_score_image, self.max_score_rect)
+        self.screen.blit(self.score_image, self.score_rect)
+        self.screen.blit(self.level_image, self.level_rect)
+
+        self._draw_lives()
