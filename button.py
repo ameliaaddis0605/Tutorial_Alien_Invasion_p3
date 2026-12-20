@@ -68,4 +68,10 @@ class Button:
         )
 
     def check_clicked(self, mouse_pos):
-        return self.rect.collidepoint(mouse_pos)
+        """Check whether the button was clicked and play its sound."""
+
+        if self.rect.collidepoint(mouse_pos):
+            self.click_sound.play()
+            return True
+
+        return False
