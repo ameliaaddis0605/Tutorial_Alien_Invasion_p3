@@ -50,7 +50,7 @@ Args:
 
          for col in range(amount):
                current_x = x_offset + col * spacing_x
-               current_y = 40 + row * spacing_y
+               current_y = 120 + row * spacing_y
 
                self._create_alien(current_x, current_y)
 
