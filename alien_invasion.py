@@ -135,37 +135,97 @@ class AlienInvasion:
 
       pygame.mouse.set_visible(False)
       self._play_background_music()
+   def _draw_menu(self):
+       """Display the themed starting or game-over menu."""
 
+       panel = pygame.Rect(0, 0, 600, 350)
+       panel.center = self.screen.get_rect().center
+
+       pygame.draw.rect(
+           self.screen, (43, 27, 61),
+           panel, border_radius=15
+      )
+
+       pygame.draw.rect(
+           self.screen, (185, 154, 100),
+           panel, width=3, border_radius=15
+      )
+
+      if self.game_over:
+          title = "Game Over"
+          message = f"Final Score: {self.game_stats.score:,}"
+          instructions = "Click to play again"
+
+      else:
+          title = "Spider VS Magic"
+          message = "Arrow keys to move"
+          instructions = "Space to cast magic"
+
+      title_image = self.title_font.render(
+          title, True, self.settings.text_color
+      )
+
+      title_rect = title_image.get_rect()
+      title_rect.center = (panel.centerx, panel.top + 60)
+
+      self.screen.blit(title_image, title_rect)
+
+      message_image = self.menu_font.render(
+          message, True, self.settings.text_color
+      )
+
+      message_rect = message_image.get_rect()
+      message_rect.center = (panel.centerx, panel.bottom - 80)
+
+      self.screen.blit(message_image, message_rect)
+
+      instructions_image = self.menu_font.render(
+          instructions, True, self.settings.text_color
+      )
+
+      instructions_rect = instructions_image.get_rect()
+      instructions_rect.center = (
+          panel.centerx, panel.bottom - 40
+      )
+
+      self.screen.blit(instructions_image, instructions_rect)
+
+      self.play_button.draw()
   def _update_screen(self):
-      """Display the background, player, projectiles, and spider fleet."""
-      self.screen.blit(self.bg, (0,0))
-      self.ship.draw()
-      self.alien_fleet.draw()
-      self.HUD.draw()
+      """Display gameplay elements, HUD, and themed menus."""
 
-    #   if not self.game_active:
-    #       self.play_button.draw()
-    #       pygame.mouse.set_visible(True)
+      self.screen.blit(self.bg, (0, 0))
+
+      if self.game_active:
+          self.ship.draw()
+          self.alien_fleet.draw()
+          self.HUD.draw()
+
+      else:
+          self._draw_menu()
 
       pygame.display.flip()
 
-  def _check_events(self):
-      """Handle keyboard input and window events."""
+   def _check_events(self):
+      """Handle keyboard, mouse, and window events."""
+
       for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            self.running = False
-            # self.game_stats.save_scores()
-            pygame.quit()
-            sys.exit()
 
-        elif event.type == pygame.KEYDOWN:
-        #elif event.type == pygame.KEYDOWN and self.game_active == True:
-           self._check_keydown_events(event)
+          if event.type == pygame.QUIT:
+              self.running = False
+              self.game_stats.save_scores()
+              pygame.quit()
+              sys.exit()
 
-        elif event.type == pygame.KEYUP:
-           self._check_keyup_events(event)
-        # elif event.type == pygame.MOUSEBUTTONDOWN:
-        #     self._check_button_clicked()
+          elif event.type == pygame.KEYDOWN:
+              self._check_keydown_events(event)
+
+          elif event.type == pygame.KEYUP:
+              self._check_keyup_events(event)
+
+          elif event.type == pygame.MOUSEBUTTONDOWN:
+              if event.button == 1:
+                  self._check_button_clicked()
 
   def _check_button_clicked(self):
         """Start or restart the game when the play button is clicked."""
@@ -194,6 +254,7 @@ class AlienInvasion:
      """
      if event.key == pygame.K_q:
          self.running = False
+         self.game_stats.save_scores()
          pygame.quit()
          sys.exit()
 
@@ -211,7 +272,7 @@ class AlienInvasion:
              self.laser_sound.play()
              self.laser_sound.fadeout(250)
 
-    #    self.game_stats.save_scores()
+   
    def _check_game_status(self):
       """Subtract a life and determine whether gameplay should continue."""
 
