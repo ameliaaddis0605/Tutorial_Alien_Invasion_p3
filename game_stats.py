@@ -5,8 +5,8 @@ Purpose: This file manages the player's remaining lives
 and reset game statistics.
 Date Updated: December 19, 2026
 """
-# from pathlib import Path
-# import json
+
+import json
 
 from typing import TYPE_CHECKING
 
@@ -21,34 +21,48 @@ class GameStats():
           """Initialize the player's game statistics.
           Args:
           game: The main game instance."""
-     self.game = game 
-     self.settings = game.settings
-        # self.max_score = 0
-        # self.init_saved_scores()
-     self.reset_stats()
+        self.game = game 
+        self.settings = game.settings
+        self.max_score = 0
+        self.init_saved_scores()
+        self.reset_stats()
 
-    # def init_saved_scores(self):
-    #     self.path = self.settings.scores_file
-    #     if self.path.exists() and self.path.stat.__sizeof__() > 20:
-    #         contents = self.path.red_text()    
-    #         scores = json.loads(contents)
-    #         self.hi_score = scores.get('hi_score', 0)
-    #     else:
-    #         self.hi_score = 0
-    #         self.save_score()
-            # save the file
-    # def save_scores(self):
-    #     scores = {
-    #         'hi_score': self.hi_score
-    #     }
-    #     contents = json.dumps(scores, indent=4)
-    #     try:
-    #         self.path.write_text(contents)
-    #     except FileNotFoundError as e:
-    #         print(f'File Not Found: {e}')
+    def init_saved_scores(self):
+        """Load the saved high score or initialize a new score file."""
+
+        self.path = self.settings.scores_file
+        self.hi_score = 0
+
+        if self.path.exists():
+            try:
+                contents = self.path.read_text()
+                scores = json.loads(contents)
+                self.hi_score = scores.get('hi_score', 0)
+
+            except (json.JSONDecodeError, OSError):
+                self.hi_score = 0
+        else:
+            self.save_scores()
+           
+    def save_scores(self):
+        """Save the player's all-time high score to a JSON file."""
+
+        scores = {
+            'hi_score': self.hi_score
+        }
+
+        contents = json.dumps(scores, indent=4)
+
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(contents)
+
+        except OSError as e:
+            print(f'Unable to save scores: {e}')
 
 def reset_stats(self):
-        """Reset the player's remaining lives to the starting amount."""
-        self.ships_left = self.settings.starting_ship_amount 
-        # self.score = 0
-        # self.level = 1
+        """Reset the player's lives, current score, and level."""
+
+        self.ships_left = self.settings.starting_ship_amount
+        self.score = 0
+        self.level = 1
